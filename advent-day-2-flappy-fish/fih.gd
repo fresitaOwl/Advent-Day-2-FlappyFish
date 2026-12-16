@@ -14,6 +14,7 @@ func reset():
 	falling = false
 	flying = false
 	position = START_POS
+	velocity = Vector2.ZERO
 	set_rotation(0)
 	
 func _physics_process(delta):

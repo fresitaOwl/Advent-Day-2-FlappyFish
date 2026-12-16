@@ -3,8 +3,8 @@ extends Area2D
 signal hit
 signal scored
 
-func _on_body_entered(body):
+func _on_body_entered(_body):
 	hit.emit()
 
-func _on_score_area_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
-	scored.emit
+func _on_score_area_body_entered(_body):
+	scored.emit()

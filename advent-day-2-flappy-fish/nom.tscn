@@ -8,15 +8,16 @@
 size = Vector2(107.5, 47.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a68g5"]
-size = Vector2(67.7327, 257.78256)
+size = Vector2(67.7327, 1310.272)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a7dp8"]
-size = Vector2(28, 79)
+size = Vector2(28, 685)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_agkjk"]
 size = Vector2(20, 266)
 
 [node name="NOM" type="Area2D" unique_id=188449069]
+position = Vector2(-9, 14)
 script = ExtResource("1_agkjk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=135215703]
@@ -24,12 +25,12 @@ position = Vector2(72.25, 48.125)
 shape = SubResource("RectangleShape2D_6ktp0")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=263450427]
-position = Vector2(89.250046, 444.59674)
+position = Vector2(139.68835, 968.4187)
 rotation = -0.09599311
 shape = SubResource("RectangleShape2D_a68g5")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1756109896]
-position = Vector2(79, -11.5)
+position = Vector2(79, -314.5)
 shape = SubResource("RectangleShape2D_a7dp8")
 
 [node name="claw" type="Sprite2D" parent="." unique_id=1385021055]
@@ -49,4 +50,5 @@ position = Vector2(137, 213)
 rotation = 0.05235988
 shape = SubResource("RectangleShape2D_agkjk")
 
-[connection signal="area_shape_entered" from="ScoreArea" to="." method="_on_score_area_area_shape_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]

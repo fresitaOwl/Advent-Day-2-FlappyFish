@@ -40,7 +40,7 @@ theme_override_colors/font_color = Color(0.22910216, 0.006930407, 0.047188744, 1
 theme_override_font_sizes/font_size = 23
 text = "SCORE: 0"
 
-[node name="GAMEOVER" parent="." unique_id=1218154629 groups=["nom", "noms"] instance=ExtResource("6_7mycd")]
+[node name="GAMEOVER" parent="." unique_id=1218154629 instance=ExtResource("6_7mycd")]
 
 [connection signal="hit" from="ground" to="." method="_on_ground_hit"]
 [connection signal="timeout" from="NomTimer" to="." method="_on_nom_timer_timeout"]
