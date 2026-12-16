@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c1q1cphsuy8yi"]
+
+[ext_resource type="Script" uid="uid://c6je6g7nni0ph" path="res://fih.gd" id="1_hgq8g"]
+[ext_resource type="Texture2D" uid="uid://cbqnhsrgp8ljn" path="res://Fish.png" id="2_wofph"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a33ys"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wofph")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uuqfr"]
+radius = 2.9857452
+height = 13.998636
+
+[node name="fih" type="CharacterBody2D" unique_id=791698533]
+script = ExtResource("1_hgq8g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=670030073]
+position = Vector2(-1, -1.0000005)
+scale = Vector2(0.04069768, 0.044258375)
+sprite_frames = SubResource("SpriteFrames_a33ys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1906048555]
+rotation = 4.6984262
+shape = SubResource("CapsuleShape2D_uuqfr")

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://nc07ms86fjl"]
+
+[ext_resource type="Script" uid="uid://cw5tojeb7qm4k" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://dh632255qgt3m" path="res://fondo1.png" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://c1q1cphsuy8yi" path="res://fih.tscn" id="3_1bvp3"]
+
+[node name="main" type="Node2D" unique_id=1697903442]
+script = ExtResource("1_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=320068583]
+
+[node name="Fondo1" type="Sprite2D" parent="." unique_id=839206799]
+position = Vector2(432, 356)
+scale = Vector2(1.2639092, 1.8125)
+texture = ExtResource("2_h2yge")
+
+[node name="fih" parent="." unique_id=791698533 instance=ExtResource("3_1bvp3")]
+position = Vector2(0, -1)
