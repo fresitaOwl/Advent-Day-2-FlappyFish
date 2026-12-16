@@ -15,17 +15,19 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uuqfr"]
-radius = 2.9857452
-height = 13.998636
+radius = 16.054287
+height = 104.045715
 
 [node name="fih" type="CharacterBody2D" unique_id=791698533]
+position = Vector2(7, 22)
 script = ExtResource("1_hgq8g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=670030073]
-position = Vector2(-1, -1.0000005)
-scale = Vector2(0.04069768, 0.044258375)
+position = Vector2(4.0000153, 22.828163)
+scale = Vector2(0.27979648, 0.2623357)
 sprite_frames = SubResource("SpriteFrames_a33ys")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1906048555]
+position = Vector2(10, 31)
 rotation = 4.6984262
 shape = SubResource("CapsuleShape2D_uuqfr")
