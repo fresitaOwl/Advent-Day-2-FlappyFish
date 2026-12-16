@@ -13,6 +13,9 @@ size = Vector2(67.7327, 257.78256)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a7dp8"]
 size = Vector2(28, 79)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_agkjk"]
+size = Vector2(20, 266)
+
 [node name="NOM" type="Area2D" unique_id=188449069]
 script = ExtResource("1_agkjk")
 
@@ -38,3 +41,12 @@ texture = ExtResource("2_1l7k6")
 position = Vector2(92, 425)
 scale = Vector2(0.14775819, 0.17848338)
 texture = ExtResource("3_w6ial")
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=1447409627]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=836256895]
+position = Vector2(137, 213)
+rotation = 0.05235988
+shape = SubResource("RectangleShape2D_agkjk")
+
+[connection signal="area_shape_entered" from="ScoreArea" to="." method="_on_score_area_area_shape_entered"]

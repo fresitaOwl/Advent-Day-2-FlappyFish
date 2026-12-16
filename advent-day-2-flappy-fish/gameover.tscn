@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dbq1b2b8a0c21"]
+
+[ext_resource type="Script" uid="uid://bve7pdof8em34" path="res://gameover.gd" id="1_tpdqf"]
+[ext_resource type="Texture2D" uid="uid://48mu2ccl0vfi" path="res://restart.png" id="2_eeur3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w6ial"]
+texture = ExtResource("2_eeur3")
+
+[node name="GAMEOVER" type="CanvasLayer" unique_id=1218154629]
+script = ExtResource("1_tpdqf")
+
+[node name="Button" type="Button" parent="." unique_id=888257737]
+offset_left = 342.0
+offset_top = 350.0
+offset_right = 502.0
+offset_bottom = 413.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_w6ial")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -22,6 +22,9 @@ func new_game():
 	game_running = false
 	game_over = false
 	score = 0
+	$ScoreLabel.text = "SCORE" + str(score)
+	$GAMEOVER.hide()
+	get_tree().call_group("noms", "queue_free")
 	scroll = 0
 	noms.clear()
 	generate_nom()
@@ -36,6 +39,7 @@ func _input(event):
 				else:
 					if $fih.flying:
 						$fih.flap()
+						check_top()
 	
 func start_game():
 	game_running = true
@@ -60,9 +64,13 @@ func generate_nom():
 	nom.position.x = screen_size.x + NOM_DELAY
 	nom.position.y = (screen_size.y - ground_height) / 2 + randi_range(-NOM_RANGE, NOM_RANGE)
 	nom.hit.connect(fih_hit)
+	nom.scored.connect(scored)
 	add_child(nom)
 	noms.append(nom)
 	
+func scored():
+	score + 1
+	%ScoreLabel.text = "SCORE:" + str(score)
 func check_top():
 	if $fih.position.y < 0:
 		$fih.falling = true
@@ -70,9 +78,19 @@ func check_top():
 		
 func stop_game():
 	$NomTimer.stop()
+	$GAMEOVER.show()
 	$fih.flying = false
 	game_running = false
 	game_over = true
 	
 func fih_hit():
-	pass
+	$fih.falling = true
+	stop_game()
+
+
+func _on_ground_hit() -> void:
+	$fih.fallin = false
+	stop_game()
+
+func _on_gameover_restart() -> void:
+	new_game()
